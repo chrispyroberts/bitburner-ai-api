@@ -1,0 +1,92 @@
+# Bitburner AI Agent API - Rough Idea
+
+## Source
+Content acquired from: `bitburner-cli\API_audit.md`
+
+## Core Concept
+Build a fork of the Bitburner game that enables an AI agent (like Claude Code) to fully autonomously play the game through an expanded API interface.
+
+## Key Requirements
+
+### Game Behavior
+- The game should boot up with its frontend normally
+- The game should be visible to the user
+- The user can effectively "watch" the AI play the game
+- The AI connects to the API interface and interacts with the game through the expanded API
+
+### API Integration
+- Native integration with Claude Code
+- Clean, organized API documentation to avoid potential errors
+- Expand existing JSON-RPC 2.0 over WebSocket API from basic file operations to 505 endpoints covering:
+
+### Existing Remote API (Currently Supported)
+- `pushFile`, `getFile`, `deleteFile`, `getAllFiles`
+- `getFileNames`, `getFileMetadata`, `getAllFileMetadata`
+- `calculateRam`, `getDefinitionFile`
+- `getSaveFile`, `getAllServers`
+
+### New Endpoints to Add (By Category)
+
+| Category | Endpoints |
+|----------|-----------|
+| Player State | 9 |
+| Terminal | 3 + 37 commands |
+| Scripts | 8 |
+| Servers | 13 |
+| Hacking | 9 |
+| Singularity | 50+ |
+| Hacknet | 22 |
+| Stock Market | 30 |
+| Gang | 26 |
+| Bladeburner | 41 |
+| Corporation | 66 |
+| Sleeve | 22 |
+| Coding Contracts | 11 |
+| Grafting | 6 |
+| Go + Analysis + Cheat | 26 |
+| Stanek | 11 |
+| Infiltration | 2 |
+| Cloud | 8 |
+| Darknet | 22 |
+| UI | 15 |
+| Ports | 7 + 8 (handle object) |
+| Share | 2 |
+| Format | 4 |
+| Formulas (all) | 55+ |
+| Enums | 19 types |
+| **TOTAL** | **505 unique functions** |
+
+### Implementation Priority (from API_audit.md)
+
+**Phase 1 - Core Gameplay (Essential)**
+1. Player state (getPlayer, getMoney, getSkills)
+2. Terminal commands (executeCommand)
+3. Server operations (getServer, nuke, ports)
+4. Script execution (run, kill, ps)
+5. Hacking (hack, grow, weaken)
+
+**Phase 2 - Automation**
+6. Singularity (travel, work, factions, augs)
+7. Hacknet
+8. Stock Market
+
+**Phase 3 - Advanced**
+9. Gang
+10. Bladeburner
+11. Corporation
+12. Sleeve
+
+**Phase 4 - Misc**
+13. Coding Contracts
+14. Grafting
+15. Go, Stanek, Infiltration
+16. Darknet
+17. UI/Formulas
+
+### Systems NOT Accessible via API
+These are UI-only and cannot be automated:
+1. Casino - Blackjack, Roulette, CoinFlip, SlotMachine
+2. Arcade - Minigames
+3. Infiltration gameplay - The actual minigames
+4. Literature/Messages - Story content (readable via cat)
+5. Achievements display - Full system (only unlocked list available)
